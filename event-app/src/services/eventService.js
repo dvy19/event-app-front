@@ -14,7 +14,8 @@ const eventService={
         data.append("date" , formData.date)
         data.append("startTime" , formData.startTime)
         data.append("endTime" , formData.endTime)
-        data.append("eventMode" , formData.eventMode)
+        data.append("eventType" , formData.eventType)
+
         data.append("venue" , formData.venue)
         data.append("organizerName" , formData.organizerName)
         data.append("contactEmail" , formData.contactEmail)

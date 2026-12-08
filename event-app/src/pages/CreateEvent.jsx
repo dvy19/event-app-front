@@ -27,17 +27,20 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     date: '',
     startTime: '',
     endTime: '',
-    eventMode: 'offline', // 'offline' | 'online'
+    eventType: 'Offline', // 'Offline' | 'Online'
     venue: '',
     organizerName: '',
     contactEmail: '',
     contactPhone: '',
-    banner:''
+    banner:'',
+    status:''
   });
 
   const [bannerPreview, setBannerPreview] = useState(null);
   const [bannerFile, setBannerFile] = useState(null);
   const fileInputRef = useRef(null);
+
+  
 
   const categories = [
     "Workshop",
@@ -57,10 +60,10 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     }));
   };
 
-  const handleModeChange = (mode) => {
+  const handleTypeChange = (type) => {
     setFormData((prev) => ({
       ...prev,
-      eventMode: mode,
+      eventType: mode,
       venue: '',
     }));
   };
@@ -70,7 +73,7 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     if (file) {
        setFormData(prev => ({
               ...prev,
-              logo: file
+              banner: file
         }));
       setBannerFile(file);
       const reader = new FileReader();
@@ -89,9 +92,11 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     }
   };
 
-  
+
   const handleSubmit = async(e) => {
     e.preventDefault();
+
+    console.log(formData)
 
     try{
       const event=await eventService.createEvent(formData)
@@ -356,9 +361,9 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
               <div className="grid grid-cols-2 gap-4">
                 <button
                   type="button"
-                  onClick={() => handleModeChange('offline')}
+                  onClick={() => handleTypeChange('Offline')}
                   className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
-                    formData.eventMode === 'offline'
+                    formData.eventType === 'Offline'
                       ? 'border-indigo-600 bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600'
                       : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                   }`}
@@ -369,9 +374,9 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
 
                 <button
                   type="button"
-                  onClick={() => handleModeChange('online')}
+                  onClick={() => handleTypeChange('Online')}
                   className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
-                    formData.eventMode === 'online'
+                    formData.eventType === 'Online'
                       ? 'border-indigo-600 bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600'
                       : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                   }`}
@@ -385,11 +390,11 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
             {/* Venue / Meeting Link */}
             <div>
               <label htmlFor="venue" className="block text-sm font-medium text-slate-700">
-                {formData.eventMode === 'offline' ? 'Venue Address / Location' : 'Meeting Link / Platform'}
+                {formData.eventType === 'Offline' ? 'Venue Address / Location' : 'Meeting Link / Platform'}
               </label>
               <div className="mt-1.5 relative rounded-lg shadow-sm">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                  {formData.eventMode === 'offline' ? (
+                  {formData.eventType === 'Offline' ? (
                     <MapPin className="h-5 w-5 text-slate-400" />
                   ) : (
                     <Globe className="h-5 w-5 text-slate-400" />
@@ -398,12 +403,12 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                 <input
                   id="venue"
                   name="venue"
-                  type={formData.eventMode === 'online' ? 'url' : 'text'}
+                  type={formData.eventType === 'Online' ? 'url' : 'text'}
                   required
                   value={formData.venue}
                   onChange={handleInputChange}
                   placeholder={
-                    formData.eventMode === 'offline'
+                    formData.eventType === 'Offline'
                       ? 'Main Auditorium, Building B, Tech Park'
                       : 'https://meet.google.com/abc-defg-hij'
                   }
