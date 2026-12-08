@@ -1,0 +1,42 @@
+
+import api from "../api/api"
+import {endpoints} from '../api/endpoints'
+
+const eventService={
+
+    createEvent:async(formData)=>{
+
+        const data=new FormData();
+
+        data.append("name" , formData.name)
+        data.append("description" , formData.description)
+        data.append("category" , formData.category)
+        data.append("date" , formData.date)
+        data.append("startTime" , formData.startTime)
+        data.append("endTime" , formData.endTime)
+        data.append("eventMode" , formData.eventMode)
+        data.append("venue" , formData.venue)
+        data.append("organizerName" , formData.organizerName)
+        data.append("contactEmail" , formData.contactEmail)
+        data.append("contactPhone" , formData.contactPhone)
+
+        if(formData.banner){
+            data.append("banner" , formData.banner)
+        }
+
+        const response=await api.post(endpoints.CREATE_EVENT , data , {
+            headers: {
+                "Content-Type": "multipart/form-data"
+            }
+        })
+
+        return response.data
+
+
+
+
+
+    }
+}
+
+export default eventService
