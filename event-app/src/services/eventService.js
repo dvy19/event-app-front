@@ -33,10 +33,14 @@ const eventService={
 
         return response.data
 
+    },
 
 
+    createLandingPage:async(eventId , req)=>{
 
+        const data=await api.post(`${endpoints.CREATE_LANDING_PAGE(eventId)}` , req)
 
+        return data.data
     }
 }
 

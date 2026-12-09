@@ -6,6 +6,8 @@ import Login from './pages/Login'
 import Home from './pages/Home'
 import CreateEvent from './pages/CreateEvent'
 import CreateForm from './pages/CreateForm'
+import TestPage from './pages/TestPage'
+import LandingPageEditor from './components/landingPage/LandingPageEditor'
 const App = () => {
   return (
     <div>
@@ -23,6 +25,12 @@ const App = () => {
         <Route path='/create-event' element={<CreateEvent/>}/>
 
         <Route path='/create-form' element={<CreateForm/>}/>
+
+        <Route path='/test-page' element={<TestPage/>}/>
+
+        <Route path='/landing-page-editor' element={<LandingPageEditor/>}/>
+
+
 
 
 
