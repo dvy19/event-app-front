@@ -55,6 +55,14 @@ const eventService={
         const data=await api.get(`${endpoints.GET_LANDING_PAGE(slug)}`)
 
         return data.data
+    },
+
+
+    createForm:async(req , res)=>{
+
+        const data=await api.post(endpoints.CREATE_FORM , req)
+
+        return data.data
     }
 }
 

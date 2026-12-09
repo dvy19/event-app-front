@@ -5,13 +5,14 @@ import FieldPalette from "./FieldPalette";
 import FormPreview from "./FormPreview";
 import FieldEditor from "./FieldEditor";
 import FormSettings from "./FormSettings";
+import eventService from "../../services/eventService";
 
 const FormBuilder = () => {
 
     const [fields, setFields] = useState([]);
 
     const [formTitle, setFormTitle] = useState("Untitled Form");
-const [formDescription, setFormDescription] = useState("");
+    const [formDescription, setFormDescription] = useState("");
 
     const addField = (type) => {
 
@@ -40,6 +41,30 @@ const [formDescription, setFormDescription] = useState("");
         )
     );
 };
+
+    const handleSubmit=async()=>{
+        console.log({
+                title: formTitle,
+                description: formDescription,
+                fields: fields
+            })
+
+        try{
+
+            const data=await eventService.createForm({
+                title: formTitle,
+                description: formDescription,
+                fields: fields
+            })
+
+            console.log(data)
+
+            
+        }
+        catch(err){
+            console.log(err)
+        }
+    }
 
    return (
     <div className="min-h-screen bg-gray-100 p-6">
@@ -111,15 +136,32 @@ const [formDescription, setFormDescription] = useState("");
                 {/* Right Panel */}
                 <div className="lg:col-span-7">
 
-                    <div className="sticky top-6">
-                        <FormPreview
-                            fields={fields}
-                            formTitle={formTitle}
-                            formDescription={formDescription}
-                        />
-                                            </div>
+    <div className="sticky top-6">
 
-                </div>
+        <FormPreview
+            fields={fields}
+            formTitle={formTitle}
+            formDescription={formDescription}
+        />
+
+        {/* Save Configuration Button */}
+        <div className="flex justify-end mt-6">
+
+            <button
+                onClick={handleSubmit}
+                disabled={fields.length === 0}
+                className="bg-blue-600 hover:bg-blue-700
+                text-white px-6 py-3 rounded-lg
+                font-medium disabled:opacity-50"
+            >
+                Save Form
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
             </div>
 

@@ -10,5 +10,7 @@ export const endpoints={
 
     GET_AN_EVENT:(slug)=>`event/public/${slug}`,
 
-    GET_LANDING_PAGE:(slug)=>`event/public-landing/${slug}`
+    GET_LANDING_PAGE:(slug)=>`event/public-landing/${slug}`,
+
+    CREATE_FORM:"event/create-form"
 }
