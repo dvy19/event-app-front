@@ -1,7 +1,9 @@
 const availableSections = [
     { type: "about", label: "About Section" },
     { type: "venue", label: "Venue Section" },
-    { type: "contact", label: "Contact Section" }
+    { type: "contact", label: "Contact Section" },
+    { type: "bookTicket", label: "Book Ticket" }
+
 ];
 
 const SectionManager = ({
@@ -10,6 +12,7 @@ const SectionManager = ({
     selectedSection,
     setSelectedSection
 }) => {
+    
     const addSection = (type) => {
 
         const newSection = {

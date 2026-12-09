@@ -17,6 +17,8 @@ import {
   Image as ImageIcon
 } from 'lucide-react';
 import eventService from '../services/eventService';
+import { useNavigate } from 'react-router';
+
 
 const CreateEvent = ({ onBack, onEventCreated }) => {
 
@@ -35,6 +37,9 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     banner:'',
     status:''
   });
+
+  const navigate=useNavigate()
+
 
   const [bannerPreview, setBannerPreview] = useState(null);
   const [bannerFile, setBannerFile] = useState(null);
@@ -92,6 +97,8 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     }
   };
 
+  
+
 
   const handleSubmit = async(e) => {
     e.preventDefault();
@@ -102,6 +109,12 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
       const event=await eventService.createEvent(formData)
 
       console.log(event)
+
+      console.log(event.event._id)
+
+      navigate(`/landing-page-editor/${event.event._id}`)
+
+
     }
     catch(err){
       console.log(err)

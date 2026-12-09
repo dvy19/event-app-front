@@ -4,8 +4,13 @@ import SectionManager from "./SectionManager";
 import SectionEditor from "./SectionEditor";
 import LandingPagePreview from "./LandingPagePreview";
 import eventService from "../../services/eventService";
+import { useParams } from "react-router-dom";
 
-const LandingPageEditor = ({ eventId }) => {
+const LandingPageEditor = () => {
+
+    const { eventId } = useParams();
+
+    console.log(eventId);
 
     const [config, setConfig] = useState(defaultLandingConfig);
 
@@ -13,7 +18,8 @@ const LandingPageEditor = ({ eventId }) => {
 
     const handleSave = async () => {
         try {
-            const response = await eventService.createLandingPage(eventId, {
+            const response = await eventService.
+            createLandingPage(eventId, {
                 template: config.template,
                 config: config
             });

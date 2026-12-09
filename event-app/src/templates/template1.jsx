@@ -1,12 +1,13 @@
 import HeroSection from "../components/landingPage/sections/HeroSection";
 import AboutSection from "../components/landingPage/sections/AboutSection";
 import VenueSection from "../components/landingPage/sections/VenueSection";
+import ContactSection from '../components/landingPage/sections/ContacSection'
 
 const sectionComponents = {
     hero: HeroSection,
     about: AboutSection,
     venue: VenueSection,
-    //contact: ContactSection
+    contact: ContactSection
 };
 
 const TemplateOne = ({ config }) => {

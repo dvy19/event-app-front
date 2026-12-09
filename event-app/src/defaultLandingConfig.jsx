@@ -1,4 +1,5 @@
 const defaultLandingConfig = {
+    
     template: "template1",
 
     sections: [

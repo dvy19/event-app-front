@@ -38,6 +38,8 @@ const Login = () => {
         const data=await authService.login(formData)
 
         console.log(data)
+
+        navigate('/create-event')
     }
     catch(err){
         console.log(err)
@@ -159,7 +161,7 @@ const Login = () => {
             <div className="mt-6">
               <button
                 type="button"
-                onClick={navigate('/register')}
+                onClick={()=>navigate('/register')}
                 className="w-full flex justify-center items-center py-2.5 px-4 border border-slate-300 rounded-lg shadow-sm text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors cursor-pointer"
               >
                 <UserPlus className="mr-2 h-4 w-4 text-slate-500" />

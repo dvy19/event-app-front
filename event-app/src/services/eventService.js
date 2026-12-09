@@ -41,6 +41,20 @@ const eventService={
         const data=await api.post(`${endpoints.CREATE_LANDING_PAGE(eventId)}` , req)
 
         return data.data
+    },
+
+
+    getAnEvent:async(slug)=>{
+        const data=await api.get(`${endpoints.GET_AN_EVENT(slug)}`)
+
+        return data.data
+    },
+
+    getPublicLanding:async(slug)=>{
+
+        const data=await api.get(`${endpoints.GET_LANDING_PAGE(slug)}`)
+
+        return data.data
     }
 }
 
