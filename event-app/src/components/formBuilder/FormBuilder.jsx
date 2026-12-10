@@ -7,7 +7,7 @@ import FieldEditor from "./FieldEditor";
 import FormSettings from "./FormSettings";
 import eventService from "../../services/eventService";
 
-const FormBuilder = () => {
+const FormBuilder = ({eventId}) => {
 
     const [fields, setFields] = useState([]);
 
@@ -42,22 +42,20 @@ const FormBuilder = () => {
     );
 };
 
-    const handleSubmit=async()=>{
-        console.log({
-                title: formTitle,
-                description: formDescription,
-                fields: fields
-            })
+    const handleSubmit = async () => {
+    try {
+        const payload = {
+            title: formTitle,
+            description: formDescription,
+            fields: fields,
+            eventId: eventId
+        };
 
-        try{
+        console.log("Payload:", payload);
 
-            const data=await eventService.createForm({
-                title: formTitle,
-                description: formDescription,
-                fields: fields
-            })
+        const data = await eventService.createForm(payload);
 
-            console.log(data)
+        console.log(data);
 
             
         }

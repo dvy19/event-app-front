@@ -21,6 +21,18 @@ const eventService={
         data.append("contactEmail" , formData.contactEmail)
         data.append("contactPhone" , formData.contactPhone)
 
+        data.append("registrationStart" , formData.registrationStart)
+        data.append("registrationEnd" , formData.registrationEnd)
+
+        data.append("seatsAvailable" , formData.seatsAvailable)
+        
+
+
+        data.append(
+            "ticketCategories",
+            JSON.stringify(formData.ticketCategories)
+        );
+
         if(formData.banner){
             data.append("banner" , formData.banner)
         }
@@ -62,6 +74,19 @@ const eventService={
 
         const data=await api.post(endpoints.CREATE_FORM , req)
 
+        return data.data
+    },
+
+    getEventForm:async(eventId)=>{
+
+        const data=await api.get(`${endpoints.GET_FORM_BY_EVENT(eventId)}`)
+
+        return data.data
+    },
+
+    bookTicker:async(req)=>{
+
+        const data=await api.post(endpoints.BOOK_TICKET , req)
         return data.data
     }
 }

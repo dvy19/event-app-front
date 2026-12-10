@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import eventService from '../services/eventService';
 import { useNavigate } from 'react-router';
+import AddTicket from '../components/AddTicket';
 
 
 const CreateEvent = ({ onBack, onEventCreated }) => {
@@ -27,15 +28,20 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     description: '',
     category: 'Workshop',
     date: '',
+    registrationStart:'',
+    registrationEnd:'',
     startTime: '',
     endTime: '',
     eventType: 'Offline', // 'Offline' | 'Online'
     venue: '',
     organizerName: '',
+    seatsAvailable:0,
+    seatsLeft:0,
     contactEmail: '',
     contactPhone: '',
     banner:'',
-    status:''
+    status:'',
+    ticketCategories:[]
   });
 
   const navigate=useNavigate()
@@ -45,6 +51,8 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
   const [bannerFile, setBannerFile] = useState(null);
   const fileInputRef = useRef(null);
 
+  const [generalQty, setGeneralQty] = useState(0);
+  const [vipQty, setVipQty] = useState(0);
   
 
   const categories = [
@@ -95,6 +103,32 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
+  };
+
+
+    const handleTicketSubmit = (e) => {
+      e.preventDefault();
+
+      const tickets = [];
+
+      if (Number(generalQty) > 0) {
+          tickets.push({
+              name: "General",
+              quantity: Number(generalQty)
+          });
+      }
+
+      if (Number(vipQty) > 0) {
+          tickets.push({
+              name: "VIP",
+              quantity: Number(vipQty)
+          });
+      }
+
+      setFormData(prev => ({
+          ...prev,
+          ticketCategories: tickets
+      }));
   };
 
   
@@ -325,6 +359,69 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                 </div>
               </div>
 
+              {/* registration start and end */}
+              <div>
+                <label htmlFor="registrationStart" className="block text-sm font-medium text-slate-700">
+                  Registraion Start 
+                </label>
+                <div className="mt-1.5 relative rounded-lg shadow-sm">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                    <Calendar className="h-5 w-5 text-slate-400" />
+                  </div>
+                  <input
+                    id="registrationStart"
+                    name="registrationStart"
+                    type="date"
+                    required
+                    value={formData.registrationStart}
+                    onChange={handleInputChange}
+                    className="block w-full pl-11 pr-3 py-2.5 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="registrationEnd" className="block text-sm font-medium text-slate-700">
+                  Registration End
+                </label>
+                <div className="mt-1.5 relative rounded-lg shadow-sm">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                    <Calendar className="h-5 w-5 text-slate-400" />
+                  </div>
+                  <input
+                    id="registrationEnd"
+                    name="registrationEnd"
+                    type="date"
+                    required
+                    value={formData.registrationEnd}
+                    onChange={handleInputChange}
+                    className="block w-full pl-11 pr-3 py-2.5 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="seatsAvailable" className="block text-sm font-medium text-slate-700">
+                  Seats Available
+                </label>
+                <div className="mt-1.5 relative rounded-lg shadow-sm">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                    <Calendar className="h-5 w-5 text-slate-400" />
+                  </div>
+                  <input
+                    id="seatsAvailable"
+                    name="seatsAvailable"
+                    type="number"
+                    required
+                    value={formData.seatsAvailable}
+                    onChange={handleInputChange}
+                    className="block w-full pl-11 pr-3 py-2.5 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
+                  />
+                </div>
+              </div>
+
+
+
               <div>
                 <label htmlFor="startTime" className="block text-sm font-medium text-slate-700">
                   Start Time
@@ -529,9 +626,58 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
               Publish Event
             </button>
           </div>
-        </form>
-      </div>
+
+          
+                
+    </form>
+
+    {/* tickets */}
+          <form
+              onSubmit={handleTicketSubmit}
+              className="max-w-sm mx-auto p-6 bg-white rounded-lg shadow space-y-4"
+          >
+              <h2 className="text-lg font-bold text-gray-800">Add Tickets</h2>
+
+              {/* General */}
+              <div className="flex items-center justify-between">
+                <label htmlFor="general" className="font-medium text-gray-700">
+                  General
+                </label>
+                <input
+                  id="general"
+                  type="number"
+                  min="0"
+                  value={generalQty}
+                  onChange={(e) => setGeneralQty(e.target.value)}
+                  className="w-24 px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              {/* VIP */}
+              <div className="flex items-center justify-between">
+                <label htmlFor="vip" className="font-medium text-gray-700">
+                  VIP
+                </label>
+                <input
+                  id="vip"
+                  type="number"
+                  min="0"
+                  value={vipQty}
+                  onChange={(e) => setVipQty(e.target.value)}
+                  className="w-24 px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-2 bg-blue-600 text-white font-medium rounded hover:bg-blue-700 transition"
+              >
+                Add
+              </button>
+          </form>
+
     </div>
+        </div>
   );
 };
 

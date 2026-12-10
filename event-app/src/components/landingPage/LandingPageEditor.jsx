@@ -4,7 +4,7 @@ import SectionManager from "./SectionManager";
 import SectionEditor from "./SectionEditor";
 import LandingPagePreview from "./LandingPagePreview";
 import eventService from "../../services/eventService";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 const LandingPageEditor = () => {
 
@@ -16,6 +16,7 @@ const LandingPageEditor = () => {
 
     const [selectedSection, setSelectedSection] = useState(null);
 
+    const navigate=useNavigate()
     const handleSave = async () => {
         try {
             const response = await eventService.
@@ -25,7 +26,12 @@ const LandingPageEditor = () => {
             });
 
             console.log(response);
-            alert("Landing page saved successfully!");
+            alert("Landing page saved successfully! Continue to form creation.");
+
+            navigate(`/create-form/${eventId}`)
+
+            
+
 
         } catch (error) {
             console.error(error);

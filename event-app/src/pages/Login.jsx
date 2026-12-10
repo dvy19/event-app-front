@@ -39,7 +39,7 @@ const Login = () => {
 
         console.log(data)
 
-        navigate('/create-event')
+        navigate('/home')
     }
     catch(err){
         console.log(err)

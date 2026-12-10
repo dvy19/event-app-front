@@ -1,11 +1,15 @@
 
 
+import { useParams } from "react-router";
 import FormBuilder from "../components/formBuilder/FormBuilder";
 
 const CreateForm = () => {
+
+    const {eventId}=useParams()
+
     return (
         <div>
-            <FormBuilder />
+           <FormBuilder eventId={eventId} />
         </div>
     );
 };
