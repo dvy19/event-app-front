@@ -17,10 +17,12 @@ const LandingPageEditor = () => {
     const [selectedSection, setSelectedSection] = useState(null);
 
     const navigate=useNavigate()
+
     const handleSave = async () => {
+
         try {
-            const response = await eventService.
-            createLandingPage(eventId, {
+
+            const response = await eventService.createLandingPage(eventId, {
                 template: config.template,
                 config: config
             });
@@ -29,9 +31,6 @@ const LandingPageEditor = () => {
             alert("Landing page saved successfully! Continue to form creation.");
 
             navigate(`/create-form/${eventId}`)
-
-            
-
 
         } catch (error) {
             console.error(error);
