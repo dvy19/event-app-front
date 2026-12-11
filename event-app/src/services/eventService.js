@@ -88,6 +88,13 @@ const eventService={
 
         const data=await api.post(endpoints.BOOK_TICKET , req)
         return data.data
+    },
+
+
+    getEventStats:async()=>{
+        const data=await api.get(endpoints.GET_EVENT_STATS)
+
+        return data.data
     }
 }
 

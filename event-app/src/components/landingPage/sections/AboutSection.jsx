@@ -8,7 +8,7 @@ const AboutSection = ({ data }) => {
                 <div className="flex items-center gap-3 mb-5">
                     <span className="h-1.5 w-10 rounded-full bg-indigo-600" />
                     <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-                        About the Event
+                        {data.heading}
                     </span>
                 </div>
 

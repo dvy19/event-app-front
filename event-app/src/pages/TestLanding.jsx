@@ -105,7 +105,7 @@ const TestLanding = () => {
 
             <BookTicketsSection
                 event={event}
-                onBookClick={navigate('/book-ticket')}
+                onBookClick={()=>navigate('/book-ticket')}
             />
         </div>
     );

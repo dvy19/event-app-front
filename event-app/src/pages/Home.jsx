@@ -1,7 +1,10 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import StatCard from '../components/StatCards';
 import { Calendar,  History , Plus , Radio , Users , Clock , CheckCircle2 } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
+import eventService from '../services/eventService';
+
+import { useState } from 'react';
 
 const registrationStats = [
     {
@@ -30,6 +33,27 @@ const registrationStats = [
 const Home = () => {
 
   const navigate=useNavigate()
+
+  const[eventStats , setEventStats]=useState({})
+
+  const getEventStats=async()=>{
+
+    try{
+
+      const event=await eventService.getEventStats()
+
+      console.log(event)
+
+      setEventStats(event)
+    }
+    catch(err){
+      console.log(err)
+    }
+  }
+
+  useEffect(()=>{
+    getEventStats()
+  } , [])
   
   const stats = [
     {
@@ -56,23 +80,35 @@ const Home = () => {
   ];
 
   return (
-    <>
-    <div className="w-full max-w-6xl mx-auto p-6">
+    < div className='p-4'>
+
+    <div className="w-full  mx-auto pt-4 pb-4">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {stats.map((stat) => (
-          <StatCard
-            key={stat.id}
-            text={stat.text}
-            number={stat.number}
-            description={stat.description}
-            icon={stat.icon}
-          />
-        ))}
+        
+        <StatCard
+            text="Total Events"
+            number={eventStats.totalEvents}
+            description="Total events created"
+            icon={Radio}
+        />
+
+        <StatCard
+            text="Upcoming Events"
+            number={eventStats.upcomingEvents}
+            description="Events yet to start"
+            icon={Calendar}
+        />
+        <StatCard
+            text="Past Events"
+            number={eventStats.pastEvents}
+            description="Completed events"
+            icon={History}
+        />
       </div>
     </div>
 
     
-    <div className="w-full bg-white rounded-2xl p-6  border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="w-full bg-white rounded-2xl p-6 mb-4 border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div className="flex items-start gap-4">
         <div className="h-11 w-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
           <Radio className="h-5 w-5" />
@@ -97,7 +133,7 @@ const Home = () => {
       </button>
     </div>
 
-    <div className="w-full max-w-6xl mx-auto p-6">
+    <div className="w-full max-w-6xl pt-4 pb-4">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {registrationStats.map((stat) => (
           <StatCard
@@ -110,7 +146,7 @@ const Home = () => {
         ))}
       </div>
     </div>
-    </>
+    </div>
   );
 }
 

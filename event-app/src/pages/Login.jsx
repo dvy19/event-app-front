@@ -14,28 +14,26 @@ import { useNavigate } from 'react-router';
 
 
 const Login = () => {
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  });
+
+
+  const[email,setEmail]=useState('')
+  const[password,setPassword]=useState('')
 
   const navigate=useNavigate()
 
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
+  const[loading, setLoading]=useState(false)
+
+  const[err,setErr]=useState("")
+
+  
 
   const handleSubmit = async(e) => {
     e.preventDefault();
 
     try{
-        const data=await authService.login(formData)
+        const data=await authService.login({email , password})
 
         console.log(data)
 
@@ -43,6 +41,7 @@ const Login = () => {
     }
     catch(err){
         console.log(err)
+        setErr(err)
     }
     
   };
@@ -82,8 +81,8 @@ const Login = () => {
                   name="email"
                   type="email"
                   required
-                  value={formData.email}
-                  onChange={handleInputChange}
+                  value={email}
+                  onChange={(e)=>setEmail(e.target.value)}
                   placeholder="contact@acme.com"
                   className="block w-full pl-11 pr-3 py-2.5 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
                 />
@@ -113,8 +112,8 @@ const Login = () => {
                   name="password"
                   type={showPassword ? 'text' : 'password'}
                   required
-                  value={formData.password}
-                  onChange={handleInputChange}
+                  value={password}
+                  onChange={(e)=>setPassword(e.target.value)}
                   placeholder="••••••••"
                   className="block w-full pl-11 pr-10 py-2.5 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
                 />

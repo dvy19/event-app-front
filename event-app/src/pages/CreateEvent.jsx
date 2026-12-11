@@ -46,6 +46,8 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
 
   const navigate=useNavigate()
 
+  const[tickAdd, setTickAdd]=useState(false)
+
 
   const [bannerPreview, setBannerPreview] = useState(null);
   const [bannerFile, setBannerFile] = useState(null);
@@ -129,7 +131,9 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
           ...prev,
           ticketCategories: tickets
       }));
-  };
+
+      setTickAdd(true)
+    };
 
   
 
@@ -146,6 +150,8 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
 
       console.log(event.event._id)
 
+      alert("Event Created Successfully! Continue to Landing Page Creation.");
+
       navigate(`/landing-page-editor/${event.event._id}`)
 
 
@@ -159,19 +165,12 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
+
         {/* Page Header */}
+
         <div className="mb-8 flex items-center justify-between">
           <div>
-            {onBack && (
-              <button
-                type="button"
-                onClick={onBack}
-                className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-700 mb-2 transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="h-4 w-4 mr-1.5" />
-                Back to Dashboard
-              </button>
-            )}
+            
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Create New Event
             </h1>
@@ -634,7 +633,7 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
     {/* tickets */}
           <form
               onSubmit={handleTicketSubmit}
-              className="max-w-sm mx-auto p-6 bg-white rounded-lg shadow space-y-4"
+              className="w-full m-4 p-6 bg-white rounded-lg shadow space-y-4"
           >
               <h2 className="text-lg font-bold text-gray-800">Add Tickets</h2>
 
@@ -649,7 +648,7 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                   min="0"
                   value={generalQty}
                   onChange={(e) => setGeneralQty(e.target.value)}
-                  className="w-24 px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="block  pl-4 pr-3 py-2.5 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
                 />
               </div>
 
@@ -664,7 +663,7 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                   min="0"
                   value={vipQty}
                   onChange={(e) => setVipQty(e.target.value)}
-                  className="w-24 px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="block pl-4 pr-3 py-2.5 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
                 />
               </div>
 
@@ -672,7 +671,7 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                 type="submit"
                 className="w-full py-2 bg-blue-600 text-white font-medium rounded hover:bg-blue-700 transition"
               >
-                Add
+                {tickAdd ? "Added" : "Add"}
               </button>
           </form>
 

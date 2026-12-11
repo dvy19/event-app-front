@@ -16,5 +16,9 @@ export const endpoints={
 
     GET_FORM_BY_EVENT:(eventId)=>`event/get-form-by-event/${eventId}`,
 
-    BOOK_TICKET:"event/book"
+    BOOK_TICKET:"event/book",
+
+    GET_EVENT_STATS:"event/event-stats"
+
+    
 }
