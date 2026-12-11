@@ -88,8 +88,9 @@ const Home = () => {
         <StatCard
             text="Total Events"
             number={eventStats.totalEvents}
-            description="Total events created"
+            description="Total events created by You"
             icon={Radio}
+            onClick={()=>navigate('/all-event')}
         />
 
         <StatCard

@@ -1,9 +1,14 @@
 import React from 'react';
 import { BarChart3 } from 'lucide-react';
 
-const StatCard = ({ text, number, description, icon: Icon = BarChart3 }) => {
+const StatCard = ({ text, number, description, icon: Icon = BarChart3  , onClick}) => {
+
   return (
-    <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-200 flex items-start justify-between">
+    <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-200 flex items-start justify-between"
+    
+
+    onClick={onClick}
+    >
       <div>
         <p className="text-sm font-medium text-slate-500">
           {text}

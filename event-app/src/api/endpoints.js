@@ -6,6 +6,8 @@ export const endpoints={
 
     CREATE_EVENT:"event/create-event",
 
+    GET_MY_EVENTS:'event/get-my-events',
+
     CREATE_LANDING_PAGE:(eventId)=>`event/create-landing-page/${eventId}`,
 
     GET_AN_EVENT:(slug)=>`event/public/${slug}`,

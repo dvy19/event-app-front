@@ -6,6 +6,7 @@ import FormPreview from "./FormPreview";
 import FieldEditor from "./FieldEditor";
 import FormSettings from "./FormSettings";
 import eventService from "../../services/eventService";
+import { useNavigate } from "react-router";
 
 const FormBuilder = ({eventId}) => {
 
@@ -13,6 +14,8 @@ const FormBuilder = ({eventId}) => {
 
     const [formTitle, setFormTitle] = useState("Untitled Form");
     const [formDescription, setFormDescription] = useState("");
+
+    const navigate=useNavigate()
 
     const addField = (type) => {
 
@@ -56,6 +59,12 @@ const FormBuilder = ({eventId}) => {
         const data = await eventService.createForm(payload);
 
         console.log(data);
+
+        const slug = localStorage.getItem("slug")
+
+        navigate(`/test-landing/${slug}`)
+
+        
 
             
         }

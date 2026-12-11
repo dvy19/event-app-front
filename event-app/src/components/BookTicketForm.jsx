@@ -1,9 +1,16 @@
 
 import React from "react";
 
-const BookTicketForm = ({ event, value, onChange }) => {
+const BookTicketForm = (props) => {
 
-    if (!event) return null;
+    //if (!event) return null;
+
+    const { event, value, onChange } = props;
+
+    console.log("Props received:", props);
+    
+    console.log("BookTicketForm value:", value);
+    console.log("Event:", event);
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -18,6 +25,8 @@ const BookTicketForm = ({ event, value, onChange }) => {
     const selectedTicket = categories.find(
         ticket => ticket._id === value.ticketCategory
     );
+
+    
 
     const seatsLeft = selectedTicket?.quantityLeft ?? 0;
 

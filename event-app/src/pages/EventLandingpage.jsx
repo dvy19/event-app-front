@@ -9,11 +9,13 @@ import VenueSection from "../components/landingPage/sections/VenueSection";
 
 import AboutSection from "../components/landingPage/sections/AboutSection";
 import BookTicketsSection from "../components/landingPage/sections/BookTicketSection";
-import { useNavigate } from "react-router";
+import { useNavigate, useParams } from "react-router";
 
-const TestLanding = () => {
+const EventLandingPage = () => {
 
     const navigate=useNavigate()
+
+    const {slug}=useParams()
 
     const [event, setEvent] = useState(null);
     const [sections, setSections] = useState([]);
@@ -21,9 +23,10 @@ const TestLanding = () => {
     useEffect(() => {
         const fetchLandingPage = async () => {
             try {
+                console.log(slug)
                 const response = await eventService
                 .getPublicLanding(
-                    "sunday-zoo-visit"
+                    slug
                 );
 
                 console.log(response.event)
@@ -105,10 +108,10 @@ const TestLanding = () => {
 
             <BookTicketsSection
                 event={event}
-                onBookClick={()=>navigate('/book-ticket')}
+                onBookClick={()=>navigate(`/book-ticket/${event._id}`)}
             />
         </div>
     );
 };
 
-export default TestLanding;
+export default EventLandingPage;

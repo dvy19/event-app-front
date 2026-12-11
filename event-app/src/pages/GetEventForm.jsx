@@ -3,8 +3,16 @@ import React, { useEffect, useState } from "react";
 import eventService from "../services/eventService";
 import RegistrationField from "../components/registrations/RegistrationField";
 import BookTicketForm from "../components/BookTicketForm";
+import { useParams } from "react-router";
 
 const GetEventForm = () => {
+
+
+    const {id}=useParams()
+
+        console.log(id)
+
+
     const [form, setForm] = useState(null);
     const [event, setEvent] = useState(null);
     const [responses, setResponses] = useState({});
@@ -18,7 +26,7 @@ const GetEventForm = () => {
     const getForm = async () => {
         try {
             const data = await eventService.getEventForm(
-                "6b19f53a46b697111fa5c674"
+                id
             );
 
             if (data.success) {
@@ -69,6 +77,12 @@ const GetEventForm = () => {
         return <p>Registration form unavailable.</p>;
     }
 
+    console.log("Parent state:", {
+        event,
+        ticketSelection,
+        setTicketSelection
+    });
+
     return (
         <div className="max-w-2xl mx-auto p-6 bg-white rounded-xl shadow-md">
 
@@ -82,7 +96,7 @@ const GetEventForm = () => {
 
             <form onSubmit={handleBookingSubmit} className="space-y-6">
 
-                {/* Ticket Selection */}
+               
                 <BookTicketForm
                     event={event}
                     value={ticketSelection}

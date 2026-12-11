@@ -8,10 +8,12 @@ import CreateEvent from './pages/CreateEvent'
 import CreateForm from './pages/CreateForm'
 import TestPage from './pages/TestPage'
 import LandingPageEditor from './components/landingPage/LandingPageEditor'
-import TestLanding from './pages/TestLanding'
-import GetEventForm from './pages/GetEventForm'
 import BookTicketForm from './components/BookTicketForm'
 import BookTicket from './pages/BookTicket'
+import AllEvent from './pages/AllEvent'
+import GetEventForm from './pages/GetEventForm'
+import EventLandingPage from './pages/EventLandingpage'
+
 const App = () => {
   return (
     <div>
@@ -30,15 +32,20 @@ const App = () => {
 
         <Route path='/create-form/:eventId' element={<CreateForm/>}/>
 
+        <Route path='/all-event' element={<AllEvent/>}/>
+
+
+
+
         <Route path='/test-page' element={<TestPage/>}/>
 
         <Route path='/landing-page-editor/:eventId' element={<LandingPageEditor/>}/>
 
-        <Route path='/test-landing' element={<TestLanding/>}/>
+        <Route path='/test-landing/:slug' element={<EventLandingPage/>}/>
 
         <Route path='/get-form' element={<GetEventForm/>}/>
 
-        <Route path='/book-ticket' element={<BookTicket/>}/>
+        <Route path='/book-ticket/:id' element={<GetEventForm/>}/>
 
 
 

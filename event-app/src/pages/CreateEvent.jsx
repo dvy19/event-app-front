@@ -150,6 +150,8 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
 
       console.log(event.event._id)
 
+      localStorage.setItem("slug" , event.event.slug)
+
       alert("Event Created Successfully! Continue to Landing Page Creation.");
 
       navigate(`/landing-page-editor/${event.event._id}`)

@@ -95,6 +95,14 @@ const eventService={
         const data=await api.get(endpoints.GET_EVENT_STATS)
 
         return data.data
+    },
+
+
+    getMyEvents:async()=>{
+
+        const data=await api.get(endpoints.GET_MY_EVENTS)
+
+        return data.data
     }
 }
 
